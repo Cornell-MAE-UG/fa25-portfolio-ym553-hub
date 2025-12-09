@@ -3,7 +3,7 @@ layout: project
 title: Statics & Mechanics of Solids Project1.5
 description: Actuator System Design Part 2
 technologies: N/A
-image: /assets/images/part2.jpg
+image: /assets/images/part2.jpeg
 ---
 
 Step 1: Constraint/objectives, design
