@@ -7,9 +7,14 @@ image: /assets/images/torquewrench.png
 ---
 
 We are required to design a non-ratcheting, 3/8 inch drive horizontally indicating torque wrench rated for 600 in-lbf. A bare bones geometry is provided and hand-calculated in the following image. 
-<img src="{{ '/assets/images/handcalcs.jpg' | relative_url }}"
-     alt="Baseline torque wrench geometry"
-     style="width: 50%; height: auto; display: block; margin: auto;">
+<figure style="text-align: center; margin: 25px 0;">
+  <img src="{{ '/assets/images/handcalcs.jpg' | relative_url }}"
+       alt="Baseline torque wrench hand calculations"
+       style="width: 80%; height: auto; display: block; margin: auto;">
+  <figcaption>
+    <em>Figure 1. Hand calculations for the baseline torque wrench design.</em>
+  </figcaption>
+</figure>
 
 
 <p>
@@ -154,11 +159,25 @@ The hand calculated displacement was 0.421 inches while the FEM produced 0.46577
 
 <h2>My Design</h2>
 
-<img src="{{ '/assets/images/mydesigndimensions.png' | relative_url }}" alt="Optimized torque wrench dimensions">
+I changed the length from 16 inches to 25 inches and decided on a different material.
 
-<img src="{{ '/assets/images/mydesignmaxstress.png' | relative_url }}" alt="Optimized design maximum normal stress">
+<figure style="text-align: center; margin: 25px 0;">
+  <img src="{{ '/assets/images/mydesignmaxstress.png' | relative_url }}"
+       alt="Optimized design maximum normal stress"
+       style="width: 70%; height: auto; display: block; margin: auto;">
+  <figcaption>
+    <em>Figure 4. FEM normal stress distribution of the proposed design</em>
+  </figcaption>
+</figure>
 
-<img src="{{ '/assets/images/mydesigndisplacement.png' | relative_url }}" alt="Optimized design displacement">
+<figure style="text-align: center; margin: 25px 0;">
+  <img src="{{ '/assets/images/mydesigndisplacement.png' | relative_url }}"
+       alt="Optimized design displacement"
+       style="width: 70%; height: auto; display: block; margin: auto;">
+  <figcaption>
+    <em>Figure 5. FEM displacement distribution of the proposed design</em>
+  </figcaption>
+</figure>
 
 Material Used: 
 AISI 4140 Alloy Steel at 650 degrees
