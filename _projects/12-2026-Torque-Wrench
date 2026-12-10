@@ -13,12 +13,6 @@ We are required to design a non-ratcheting, 3/8 inch drive horizontally indicati
 Afterwards, the following code is used to calculate maximum normal stress and displacement as well as whether or not it passes the tests. 
 
 ```
-# -*- coding: utf-8 -*-
-"""
-Created on Tue Dec  8 22:28:25 2026
-
-@author: Yanna
-"""
 import math
 
 #Geometry and loading
