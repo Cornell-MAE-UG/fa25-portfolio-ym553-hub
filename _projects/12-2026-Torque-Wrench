@@ -3,11 +3,11 @@ layout: project
 title: Mechanics of Engineering Materials
 description: Torque Wrench Project
 technologies: Fusion360, Ansys
-image: /assets/images/torquewrench.jpg
+image: /assets/images/torquewrench.png
 ---
 
 We are required to design a non-ratcheting, 3/8 inch drive horizontally indicating torque wrench rated for 600 in-lbf. A bare bones geometry is provided and hand-calculated in the following image. 
-<img src="assets/images/.jpg" alt="A clear description of the image">
+<img src="{{'assets/image/torquewrench.png | relative url}}" alt="A clear description of the image">
 
 Afterwards, the following code is used to calculate maximum normal stress and displacement as well as whether or not it passes the tests. 
 
@@ -109,8 +109,7 @@ if Xo < 2:
 if XK < 2:
     print("Crack Growth FOS FAIL")
 if XS < 1.5:
-    print("Fatigue FOS FAIL")
-    
+    print("Fatigue FOS FAIL")  
 ```
 
 Questions:
@@ -122,18 +121,18 @@ The FEM and hand calculated maximum normal stresses are different because the ha
 
 The hand calculated displacement was 0.421 inches while the FEM produced 0.46577 inches. The hand calculated displacement is less due to the fact that the torsional displacement and possible shear displacement are not included. The FEM model is 3D and much more accurate and complicated than a simplified 2D cantilever displacement from a singular point load. 
 
-<img src="assets/images/torquewrench.jpg" alt="A clear description of the image">
+<img src="assets/images/torquewrench.png" alt="A clear description of the image">
 
-<img src="assets/images/baselinedisplacement.jpg" alt="A clear description of the image">
+<img src="assets/images/baselinedisplacement.png" alt="A clear description of the image">
 
-<img src="assets/images/baselinestress.jpg" alt="A clear description of the image">
+<img src="assets/images/baselinestress.png" alt="A clear description of the image">
 
 My Design:
-<img src="assets/images/mydesigndimensions.jpg" alt="A clear description of the image">
+<img src="assets/images/mydesigndimensions.png" alt="A clear description of the image">
 
-<img src="assets/images/mydesignmaxstress.jpg" alt="Max Stress for Baseline Design">
+<img src="assets/images/mydesignmaxstress.png" alt="Max Stress for Baseline Design">
 
-<img src="assets/images/mydesigndisplacement.jpg" alt="Max Displacement for Baseline">
+<img src="assets/images/mydesigndisplacement.png" alt="Max Displacement for Baseline">
 
 Material Used: 
 AISI 4140 Alloy Steel at 650 degrees
