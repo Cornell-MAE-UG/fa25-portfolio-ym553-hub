@@ -128,6 +128,17 @@ if XS < 1.5:
 <p>
 The results from the code are shown below.
 </p>
+Maximum stress (ksi): 35.55555555555556
+Deflection (in): 1.0706279902305194
+Strength safety factor: 2.67609375
+Crack Growth safety factor: 4.1900993973444205
+Fatigue safety factor: 1.96875
+Weight (lb): 1.63125
+Cost ($): 1.00974375
+Recyclable: Yes
+Freshwater Resistance: Acceptable
+Weldability: Good
+PASS
 
 Questions:
 1. How do the FEM and hand calculated maximum normal stresses compare? If they differ significantly, why?
