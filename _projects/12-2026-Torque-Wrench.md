@@ -7,7 +7,7 @@ image: /assets/images/torquewrench.png
 ---
 
 We are required to design a non-ratcheting, 3/8 inch drive horizontally indicating torque wrench rated for 600 in-lbf. A bare bones geometry is provided and hand-calculated in the following image. 
-<img src="{{ '/assets/images/handcalcs.png' | relative_url }}" alt="Baseline torque wrench geometry">
+<img src="{{ '/assets/images/handcalcs.jpg' | relative_url }}" alt="Baseline torque wrench geometry">
 
 
 <p>
