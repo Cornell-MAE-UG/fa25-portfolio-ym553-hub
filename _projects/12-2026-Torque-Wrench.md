@@ -7,7 +7,9 @@ image: /assets/images/torquewrench.png
 ---
 
 We are required to design a non-ratcheting, 3/8 inch drive horizontally indicating torque wrench rated for 600 in-lbf. A bare bones geometry is provided and hand-calculated in the following image. 
-<img src="{{ '/assets/images/handcalcs.jpg' | relative_url }}" alt="Baseline torque wrench geometry">
+<img src="{{ '/assets/images/handcalcs.jpg' | relative_url }}"
+     alt="Baseline torque wrench geometry"
+     style="width: 50%; height: auto; display: block; margin: auto;">
 
 
 <p>
@@ -17,6 +19,12 @@ it passes the tests.
 </p>
 
 <pre><code>
+# -*- coding: utf-8 -*-
+"""
+Created on Tue Dec  8 22:28:25 2026
+
+@author: Yanna
+"""
 import math
 
 #Geometry and loading
@@ -24,6 +32,92 @@ T = 600
 L = 25
 h = 0.45
 b = 0.5
+
+#Material properties (AISI 4140 Alloy Steel, 650 degrees)
+E = 30.75e6       #psi
+sigma_y = 95.15e3   #psi (yield strength)
+KIC = 59.15e3        #psi*sqrt(in)
+sigma_a = 70e3   #fatigue strength, psi
+rho = 0.29        #poisson ratio
+cost = 0.619      #USD/lb
+
+#Environmental Considerations
+recycle = 'Recyclable: Yes'
+resistance_freshwater = 'Freshwater Resistance: Acceptable'
+weldability = 'Weldability: Good'
+
+#Fracture properties
+a = 0.04          #in
+F = 1.12          #geometry correction factor
+
+#Equations:
+    
+#Applied force and bending moment
+P = T / L
+M = P * L
+
+#Moment of inertia
+I = b * h**3 / 12
+y = -h / 2
+
+#Maximum normal stress
+sigma_max = -M * y / I
+
+#Deflection (derived from Castigliano)
+delta = P * L**3 / (3 * E * I)
+
+#Strength safety factor (ductile material)
+sigma_1 = sigma_max
+sigma_2 = 0
+
+sigma_VM = math.sqrt(sigma_1**2
+                     - sigma_1*sigma_2
+                     + sigma_2**2)
+
+Xo = sigma_y / sigma_VM
+
+#Fracture safety factor
+S = sigma_max
+KI = S * F * math.sqrt(math.pi * a)
+XK = KIC / KI
+
+#Fatigue safety factor
+sigma_min = -sigma_max
+sigma_m = (sigma_max + sigma_min) / 2
+sigma_a_hat = sigma_max - sigma_m
+R = sigma_min / sigma_max
+
+XS = sigma_a / sigma_a_hat
+
+#Weight and cost
+W = rho * b * h * L
+C = W * cost
+
+#Results
+print("Maximum stress (ksi):", sigma_max / 1000)
+print("Deflection (in):", delta)
+print("Strength safety factor:", Xo)
+print("Crack Growth safety factor:", XK)
+print("Fatigue safety factor:", XS)
+print("Weight (lb):", W)
+print("Cost ($):", C)
+
+#Check requirements
+print(recycle)
+print(resistance_freshwater)
+print(weldability)
+
+if delta >= 1 and Xo >= 2 and XK >= 2 and XS >= 1.5:
+    print("PASS")
+if delta < 1:
+    print("Displacement FAIL")
+if Xo < 2:
+    print("Strength FOS FAIL")
+if XK < 2:
+    print("Crack Growth FOS FAIL")
+if XS < 1.5:
+    print("Fatigue FOS FAIL")
+    
 </code></pre>
 
 <p>
@@ -39,9 +133,23 @@ The FEM and hand calculated maximum normal stresses are different because the ha
 
 The hand calculated displacement was 0.421 inches while the FEM produced 0.46577 inches. The hand calculated displacement is less due to the fact that the torsional displacement and possible shear displacement are not included. The FEM model is 3D and much more accurate and complicated than a simplified 2D cantilever displacement from a singular point load. 
 
-<img src="{{ '/assets/images/baselinedisplacement.png' | relative_url }}" alt="Baseline FEM displacement">
+<div style="display: flex; flex-wrap: wrap; gap: 20px; justify-content: center;">
 
-<img src="{{ '/assets/images/baselinestress.png' | relative_url }}" alt="Baseline FEM normal stress">
+  <figure style="flex: 1 1 280px; max-width: 450px; margin: 0; text-align: center;">
+    <img src="{{ '/assets/images/baselinestress.png' | relative_url }}"
+         alt="Baseline FEM normal stress"
+         style="width: 100%; height: auto;">
+    <figcaption>Figure 2. Baseline normal stress distribution.</figcaption>
+  </figure>
+
+  <figure style="flex: 1 1 280px; max-width: 450px; margin: 0; text-align: center;">
+    <img src="{{ '/assets/images/baselinedisplacement.png' | relative_url }}"
+         alt="Baseline FEM displacement"
+         style="width: 100%; height: auto;">
+    <figcaption>Figure 3. Baseline displacement distribution.</figcaption>
+  </figure>
+
+</div>
 
 
 <h2>My Design</h2>
